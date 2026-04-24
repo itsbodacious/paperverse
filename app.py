@@ -1,14 +1,6 @@
 import sys
 import os
-import subprocess
 sys.path.insert(0, os.path.dirname(__file__))
-
-# Download spaCy model if not available (needed for Streamlit Cloud)
-try:
-    import spacy
-    spacy.load("en_core_web_sm")
-except OSError:
-    subprocess.run([sys.executable, "-m", "spacy", "download", "en_core_web_sm"], check=True)
 
 import json
 import re
